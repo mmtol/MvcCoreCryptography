@@ -1,0 +1,25 @@
+﻿@model Usuario
+
+<h1>Login</h1>
+
+<form method="post">
+    <label>Nombre</label>
+    <br />
+    <input type="text" name="nombre" />
+    <hr />
+    <label>Pass</label>
+    <br />
+    <input type="text" name="pass" />
+    <hr />
+    <button>Login</button>
+</form>
+
+<h2>@ViewData["Mensaje"]</h2>
+
+@if (Model != null)
+{
+    <h3>Nombre: @Model.Nombre</h3>
+    <h3>Email: @Model.Email</h3>
+    <h3>Imagen:</h3>
+    <img src="@Model.Nombre" style="width:50px" />
+}

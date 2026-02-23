@@ -1,7 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using MvcCoreCryptography.Data;
+using MvcCoreCryptography.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddTransient<IRepositoryUsuarios, RepositoryUsuarios>();
+string connString = builder.Configuration.GetConnectionString("SqlConnection");
+builder.Services.AddDbContext<UsuariosContext>(options => options.UseSqlServer(connString));
 
 var app = builder.Build();
 
